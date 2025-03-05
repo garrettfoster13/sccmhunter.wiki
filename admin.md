@@ -47,50 +47,66 @@ d,dP   "88,e8'  "88,e8' 888 888 888 888 888  "88 88"  888 888  888    "YeeP" 888
 
 ```
 [19:26:57] INFO     [!] Enter help for extra shell commands                                                                                                                                    
-() C:\ >> help -v
+() (C:\) >> help -v
 
 Documented commands (use 'help -v' for verbose/'help <topic>' for details):
 
-Database Commands
+Credential Extraction Commands
 ======================================================================================================
-get_collection        Query for all (*) or single (id) collection(s)                                  
-get_device            Query specific device information                                               
-get_lastlogon         Query for devices the target recently signed in                                 
-get_puser             Query for devices the target is a primary user                                  
-get_user              Query specific user information                                                 
+decrypt               Decrypt provided encrypted blob                  decrypt [blob]
+decryptEx             Decrypt provided blob with session key           decryptEx [session key] [blob]
+get_azurecreds        Extract Azure application cred blobs             get_azurecreds
+get_azuretenant       Get Azure Tenant Info                            get_azuretenant
+get_creds             Extract encrypted cred blobs                     get_creds
+get_forestkey         Extract forest discovery session key blobs       get_forestkey
+get_pxepassword       Extract pxeboot encrypted cred blobs             get_pxepassword
+
+Database Commands
+=======================================================================================================
+get_collection         Query for all (*) or single (id) collection(s)
+get_collectionmembers  Query for all members of a colection. Warning: could be heavy
+get_device             Query specific device information
+get_lastlogon          Query for devices the target recently signed in
+get_puser              Query for devices the target is a primary user
+get_user               Query specific user information
 
 Interface Commands
 ======================================================================================================
-exit                  Exit the console.                                                               
-interact              Target Device/Collection to Query         interact (device code)                
+exit                  Exit the console.
+interact              Target Device/Collection to Query         interact (device code)
 
 PostEx Commands
-======================================================================================================
-add_admin             Add SCCM Admin                           add_admin (user) (sid)                 
-backdoor              Backdoor CMPivot Script                  backdoor (/path/to/script)             
-backup                Backup original CMPivot Script                                                  
-delete_admin          Remove SCCM Admin                        delete_admin (user)                    
-restore               Restore original CMPivot Script                                                 
-script                Run script on target                     script (/path/to/script)               
-show_admins           List admin users                        show_admins                             
+=========================================================================================================
+add_admin                Add SCCM Admin                           add_admin (user) (sid)
+backdoor                 Backdoor CMPivot Script                  backdoor (/path/to/script)
+backup                   Backup original CMPivot Script
+delete_admin             Remove SCCM Admin                        delete_admin (user)
+delete_script            Delete a script from the SCCM server.    delete_script (GUID)
+list_scripts             List scripts.
+restore                  Restore original CMPivot Script
+script                   Run script on target                     script (/path/to/script)
+show_admins              List admin users                         show_admins
+show_consoleconnections  List console sessions and source         show_consoleconnections
+show_rbac                List users and their roles               show_rbac
 
 Situational Awareness Commands
 ======================================================================================================
-administrators        Query local administrators on target                                            
-cat                   Read file contents.                      cat (filename)                         
-cd                    Change current working directory.                                               
-console_users         Show total time any users has logged on to the target.                          
-disk                  Show disk information on the target.                                            
-environment           Show configured environment variables on target.                                
-ipconfig              Run ipconfig on target                                                          
-list_disk             Show drives mounted to the target system.                                       
-ls                    List files in current working directory.                                        
-osinfo                Show OS info of target system.                                                  
-ps                    List running processes on target.                                               
-services              List running services on target.                                                
-sessions              Show users with an active session on the target system.                         
-shares                List file shares hosted on target.                                              
-software              Show installed software on the target system.  
+administrators        Query local administrators on target
+cat                   Read file contents.                      cat (filename)
+cd                    Change current working directory.
+console_users         Show total time any users has logged on to the target.
+disk                  Show disk information on the target.
+environment           Show configured environment variables on target.
+ipconfig              Run ipconfig on target
+list_disk             Show drives mounted to the target system.
+ls                    List files in current working directory.
+osinfo                Show OS info of target system.
+ps                    List running processes on target.
+services              List running services on target.
+sessionhunter
+sessions              Show users with an active session on the target system.
+shares                List file shares hosted on target.
+software              Show installed software on the target system. 
 
 ```
 
